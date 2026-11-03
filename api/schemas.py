@@ -40,3 +40,4 @@ class MatchPredictionRequest(BaseModel):
         if v < 0 or v > 15:
             raise ValueError("La racha de puntos debe estar entre 0 y 15.")
         return v
+    

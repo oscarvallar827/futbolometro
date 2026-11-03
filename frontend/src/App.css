@@ -237,3 +237,39 @@ select {
   font-size: 0.9rem;
   line-height: 1.5;
 }
+
+.team-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.team-badge {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #1f2937;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.team-initials {
+  width: 48px;
+  height: 48px;
+  background: #1e3a8a;
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.result-teams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}

@@ -14,7 +14,6 @@ const LIGAS = {
 }
 
 const ESCUDOS = {
-  // Premier League
   "Arsenal": "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
   "Aston Villa": "https://upload.wikimedia.org/wikipedia/en/9/9a/Aston_Villa_FC_new_crest.svg",
   "Bournemouth": "https://upload.wikimedia.org/wikipedia/en/e/e5/AFC_Bournemouth_%282013%29.svg",
@@ -32,8 +31,6 @@ const ESCUDOS = {
   "Tottenham": "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
   "West Ham": "https://upload.wikimedia.org/wikipedia/en/c/c2/West_Ham_United_FC_logo.svg",
   "Wolves": "https://upload.wikimedia.org/wikipedia/en/f/fc/Wolverhampton_Wanderers.svg",
-
-  // La Liga
   "Alavés": "https://upload.wikimedia.org/wikipedia/en/f/f8/Deportivo_Alaves_logo_%282020%29.svg",
   "Athletic Club": "https://upload.wikimedia.org/wikipedia/en/9/98/Club_Athletic_Bilbao_logo.svg",
   "Atlético Madrid": "https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
@@ -49,8 +46,6 @@ const ESCUDOS = {
   "Sevilla": "https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg",
   "Valencia": "https://upload.wikimedia.org/wikipedia/en/c/ce/Valenciacf.svg",
   "Villarreal": "https://upload.wikimedia.org/wikipedia/en/7/70/Villarreal_CF_logo.svg",
-
-  // Serie A
   "Atalanta": "https://upload.wikimedia.org/wikipedia/en/6/66/AtalantaBC.svg",
   "Bologna": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Bologna_FC_1909_logo.svg",
   "Fiorentina": "https://upload.wikimedia.org/wikipedia/commons/f/f2/ACF_Fiorentina_2.svg",
@@ -61,24 +56,18 @@ const ESCUDOS = {
   "Napoli": "https://upload.wikimedia.org/wikipedia/commons/2/2d/SSC_Napoli.svg",
   "Roma": "https://upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282017%29.svg",
   "Torino": "https://upload.wikimedia.org/wikipedia/en/2/2e/Torino_FC_Logo.svg",
-
-  // Bundesliga
   "Bayern Munich": "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282017%29.svg",
   "Borussia Dortmund": "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
   "Dortmund": "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
   "RB Leipzig": "https://upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg",
   "Leverkusen": "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
   "Eintracht Frankfurt": "https://upload.wikimedia.org/wikipedia/commons/0/04/Eintracht_Frankfurt_Logo.svg",
-
-  // Ligue 1
   "Paris Saint-Germain": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
   "PSG": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
   "Marseille": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Olympique_Marseille_logo.svg",
   "Lyon": "https://upload.wikimedia.org/wikipedia/en/c/c6/Olympique_Lyonnais.svg",
   "Monaco": "https://upload.wikimedia.org/wikipedia/en/b/ba/AS_Monaco_FC.svg",
   "Lille": "https://upload.wikimedia.org/wikipedia/en/6/6f/LOSC_Lille_logo.svg",
-
-  // Sudamérica - Corregidos
   "Boca Juniors": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Boca_Juniors_-_Novo_Escudo.svg",
   "River Plate": "https://upload.wikimedia.org/wikipedia/commons/2/20/Club_Atletico_River_Plate.svg",
   "Flamengo": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Flamengo_braz_logo.svg",
@@ -94,8 +83,7 @@ const ESCUDOS = {
   "Blooming": "https://upload.wikimedia.org/wikipedia/commons/7/77/Club_blooming.png",
   "The Strongest": "https://upload.wikimedia.org/wikipedia/commons/5/5e/The_Strongest_logo.svg"
 }
-  // Liga Boliviana: se muestran iniciales (las URLs anteriores estaban rotas)
-
+//lmefkenfi
 function getEscudo(equipo) {
   return ESCUDOS[equipo] || null
 }
@@ -117,42 +105,36 @@ function App() {
   const [resultado, setResultado] = useState(null)
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState("")
+  const [currentAudio, setCurrentAudio] = useState(null)
 
-  const playChampions = () => {
-    const audio = new Audio("/champions.mp3")
-    audio.volume = 0.7
-    audio.play().catch(err => console.log("Error audio:", err))
+  const stopCurrentAudio = () => {
+    if (currentAudio) {
+      currentAudio.pause()
+      currentAudio.currentTime = 0
+      setCurrentAudio(null)
+    }
   }
 
-  const playBlooming = () => {
-    const audio = new Audio("/blooming.mp3")
+  const playAudio = (src) => {
+    stopCurrentAudio()
+    const audio = new Audio(src)
     audio.volume = 0.7
     audio.play().catch(err => console.log("Error audio:", err))
+    setCurrentAudio(audio)
   }
 
-  const playOriente = () => {
-    const audio = new Audio("/oriente.mp3")
-    audio.volume = 0.7
-    audio.play().catch(err => console.log("Error audio:", err))
-  }
-
-  const playRealMadrid = () => {
-    const audio = new Audio("/realmadrid.mp3")
-    audio.volume = 0.7
-    audio.play().catch(err => console.log("Error audio:", err))
-  }
-
-  const playBarcelona = () => {
-    const audio = new Audio("/barcelona.mp3")
-    audio.volume = 0.7
-    audio.play().catch(err => console.log("Error audio:", err))
-  }
+  const playChampions = () => playAudio("/champions.mp3")
+  const playBlooming = () => playAudio("/blooming.mp3")
+  const playOriente = () => playAudio("/oriente.mp3")
+  const playRealMadrid = () => playAudio("/realmadrid.mp3")
+  const playBarcelona = () => playAudio("/barcelona.mp3")
 
   const playTeamMusic = (equipo) => {
     if (equipo === "Blooming") playBlooming()
-    if (equipo === "Oriente Petrolero") playOriente()
-    if (equipo === "Real Madrid") playRealMadrid()
-    if (equipo === "Barcelona") playBarcelona()
+    else if (equipo === "Oriente Petrolero") playOriente()
+    else if (equipo === "Real Madrid") playRealMadrid()
+    else if (equipo === "Barcelona") playBarcelona()
+    else stopCurrentAudio()
   }
 
   const handleLigaLocal = (e) => {
@@ -160,8 +142,9 @@ function App() {
     setLigaLocal(value)
     const primerEquipo = LIGAS[value][0]
     setEquipoLocal(primerEquipo)
+    stopCurrentAudio()
     if (value === "Champions League") playChampions()
-    playTeamMusic(primerEquipo)
+    else playTeamMusic(primerEquipo)
   }
 
   const handleLigaVisitante = (e) => {
@@ -169,8 +152,9 @@ function App() {
     setLigaVisitante(value)
     const primerEquipo = LIGAS[value][0]
     setEquipoVisitante(primerEquipo)
+    stopCurrentAudio()
     if (value === "Champions League") playChampions()
-    playTeamMusic(primerEquipo)
+    else playTeamMusic(primerEquipo)
   }
 
   const handleChange = (e) => {
@@ -407,19 +391,19 @@ function App() {
                   {resultado.preprocesamiento_paso_a_paso.tokens && (
                     <div className="preprocess-item">
                       <h4>Tokens</h4>
-                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.tokens) ? resultado.preprocesamiento_paso_a_paso.tokens.join(", ") : resultado.preprocesamiento_paso_a_paso.tokens}</p>
+                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.tokens) ? resultado.preprocesamiento_paso_a_paso.tokens.join(" ") : resultado.preprocesamiento_paso_a_paso.tokens}</p>
                     </div>
                   )}
                   {resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas && (
                     <div className="preprocess-item">
                       <h4>Stop words eliminadas</h4>
-                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas) ? resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas.join(", ") : resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas}</p>
+                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas) ? resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas.join(" ") : resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas}</p>
                     </div>
                   )}
                   {resultado.preprocesamiento_paso_a_paso.stemming_o_lemas && (
                     <div className="preprocess-item">
                       <h4>Stemming / Lemas</h4>
-                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.stemming_o_lemas) ? resultado.preprocesamiento_paso_a_paso.stemming_o_lemas.join(", ") : resultado.preprocesamiento_paso_a_paso.stemming_o_lemas}</p>
+                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.stemming_o_lemas) ? resultado.preprocesamiento_paso_a_paso.stemming_o_lemas.join(" ") : resultado.preprocesamiento_paso_a_paso.stemming_o_lemas}</p>
                     </div>
                   )}
                 </div>
