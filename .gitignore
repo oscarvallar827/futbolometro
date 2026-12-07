@@ -25,3 +25,7 @@ data/raw/*.csv
 
 # Logs
 *.log
+
+# Agente (proyecto final)
+.env
+logs/
