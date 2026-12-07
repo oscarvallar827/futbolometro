@@ -36,7 +36,7 @@ class AgentConfig:
 def cargar_config(**overrides) -> AgentConfig:
     valores = dict(
         gemini_api_key=os.getenv("GEMINI_API_KEY", ""),
-        gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.6-flash"),
+        gemini_model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         llm_timeout=_int("LLM_TIMEOUT", 30),
         predict_api_url=os.getenv("PREDICT_API_URL", "http://localhost:8000").rstrip("/"),
         tool_timeout=_int("TOOL_TIMEOUT", 10),

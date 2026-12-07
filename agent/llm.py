@@ -5,6 +5,7 @@ antes de usarla (nunca se ejecuta texto libre del modelo).
 """
 import json
 import re
+import time
 from typing import Callable, Protocol, Union
 
 import httpx
@@ -46,10 +47,13 @@ class GeminiClient:
 
     URL = "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
 
-    def __init__(self, api_key: str, modelo: str, timeout: int = 30, http_client: httpx.Client = None):
+    def __init__(self, api_key: str, modelo: str, timeout: int = 30, http_client: httpx.Client = None,
+                 reintentos: int = 3, espera_base: float = 5):
         self.api_key = api_key
         self.modelo = modelo
         self.timeout = timeout
+        self.reintentos = reintentos
+        self.espera_base = espera_base
         self.http = http_client or httpx.Client(timeout=timeout)
         self.nombre = f"gemini:{modelo}"
 
@@ -61,15 +65,24 @@ class GeminiClient:
             "contents": [{"role": "user", "parts": [{"text": usuario}]}],
             "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
         }
-        try:
-            r = self.http.post(
-                self.URL.format(modelo=self.modelo),
-                headers={"x-goog-api-key": self.api_key},
-                json=cuerpo,
-                timeout=self.timeout,
-            )
-        except httpx.HTTPError as e:
-            raise LLMError(f"No se pudo contactar a Gemini: {e}") from e
+        # Reintentos con espera creciente si Gemini responde 429 (límite de la capa gratuita) o 500/503.
+        for intento in range(self.reintentos + 1):
+            try:
+                r = self.http.post(
+                    self.URL.format(modelo=self.modelo),
+                    headers={"x-goog-api-key": self.api_key},
+                    json=cuerpo,
+                    timeout=self.timeout,
+                )
+            except httpx.HTTPError as e:
+                raise LLMError(f"No se pudo contactar a Gemini: {e}") from e
+            if r.status_code not in (429, 500, 503) or intento == self.reintentos:
+                break
+            try:
+                espera = float(r.headers.get("retry-after", ""))
+            except ValueError:
+                espera = self.espera_base * (2 ** intento)
+            time.sleep(min(espera, 30))
         if r.status_code != 200:
             raise LLMError(f"Gemini respondió HTTP {r.status_code}: {r.text[:300]}")
         try:
