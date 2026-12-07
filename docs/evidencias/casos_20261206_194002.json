@@ -1,0 +1,1041 @@
+[
+  {
+    "id": "C1",
+    "escenario": "Solicitud válida que usa el modelo del primer parcial",
+    "mensajes": [
+      "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte."
+    ],
+    "esperado": "Ruta router→predicción; ejecuta predecir_partido y responde con el pronóstico y sus probabilidades.",
+    "tipo": "prediccion",
+    "herramientas": [
+      "predecir_partido"
+    ],
+    "turnos": [
+      {
+        "run_id": "168b14ea6ab9",
+        "ruta": [
+          "router:prediccion_partido",
+          "ejecutar:predecir_partido",
+          "responder_prediccion"
+        ],
+        "tipo": "prediccion",
+        "respuesta": "El pronóstico del Futbolómetro para este encuentro es la victoria del Real Madrid con una probabilidad combinada del 85.23%. En el análisis, el modelo de estadísticas de goles y racha otorgó un 98.63% a favor del local, mientras que el análisis de comentarios aportó un 65.12% para el mismo resultado gracias a la confianza expresada. Cabe destacar que esta es una estimación puramente estadística y no una garantía del marcador final.",
+        "prediccion": {
+          "prediccion_final": "local",
+          "etiqueta": "Real Madrid",
+          "equipo_local": "Real Madrid",
+          "equipo_visitante": "Barcelona",
+          "probabilidades_combinadas": {
+            "local": 0.8523,
+            "empate": 0.0175,
+            "visitante": 0.1303
+          },
+          "desglose_modelos": {
+            "probabilidades_nlp_comentarios": {
+              "empate": 0.0232,
+              "local": 0.6512,
+              "visitante": 0.3257
+            },
+            "probabilidades_estadisticas_goles_racha": {
+              "empate": 0.0137,
+              "local": 0.9863,
+              "visitante": 0.0
+            },
+            "pesos_aplicados": {
+              "peso_stats": 0.6,
+              "peso_nlp": 0.4
+            }
+          }
+        },
+        "faltantes": [],
+        "datos_partido": {
+          "equipo_local": "Real Madrid",
+          "equipo_visitante": "Barcelona",
+          "comentario": "Creo que el Madrid en casa es muy fuerte.",
+          "promedio_goles_local": 2.1,
+          "promedio_goles_visitante": 1.4,
+          "racha_puntos_local": 12,
+          "racha_puntos_visitante": 6
+        },
+        "traza": {
+          "run_id": "168b14ea6ab9",
+          "session_id": "casoC1193939",
+          "fecha_utc": "2026-12-07T01:39:39+00:00",
+          "modelo_llm": "gemini:gemini-3.5-flash-lite",
+          "mensaje": "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte.",
+          "ruta": [
+            "router:prediccion_partido",
+            "ejecutar:predecir_partido",
+            "responder_prediccion"
+          ],
+          "herramientas_ejecutadas": [
+            "predecir_partido"
+          ],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte."
+              },
+              "salida": {
+                "intencion": "prediccion_partido",
+                "motivo": "El usuario proporciona datos de un partido específico de fútbol para obtener un pronóstico."
+              },
+              "ms": 1280.8
+            },
+            {
+              "n": 2,
+              "tipo": "llm",
+              "nombre": "extractor",
+              "entrada": {
+                "datos_conocidos": null,
+                "mensaje": "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte."
+              },
+              "salida": {
+                "datos": {
+                  "equipo_local": "Real Madrid",
+                  "equipo_visitante": "Barcelona",
+                  "promedio_goles_local": 2.1,
+                  "promedio_goles_visitante": 1.4,
+                  "racha_puntos_local": 12,
+                  "racha_puntos_visitante": 6,
+                  "comentario": "Creo que el Madrid en casa es muy fuerte."
+                },
+                "accion": "predecir",
+                "pregunta": null
+              },
+              "ms": 1118.2
+            },
+            {
+              "n": 3,
+              "tipo": "herramienta",
+              "nombre": "predecir_partido",
+              "entrada": {
+                "promedio_goles_local": 2.1,
+                "promedio_goles_visitante": 1.4,
+                "racha_puntos_local": 12,
+                "racha_puntos_visitante": 6,
+                "comentario": "Creo que el Madrid en casa es muy fuerte."
+              },
+              "salida": {
+                "prediccion_final": "local",
+                "probabilidades_combinadas": {
+                  "local": 0.8523,
+                  "empate": 0.0175,
+                  "visitante": 0.1303
+                },
+                "desglose_modelos": {
+                  "probabilidades_nlp_comentarios": {
+                    "empate": 0.0232,
+                    "local": 0.6512,
+                    "visitante": 0.3257
+                  },
+                  "probabilidades_estadisticas_goles_racha": {
+                    "empate": 0.0137,
+                    "local": 0.9863,
+                    "visitante": 0.0
+                  },
+                  "pesos_aplicados": {
+                    "peso_stats": 0.6,
+                    "peso_nlp": 0.4
+                  }
+                },
+                "preprocesamiento_paso_a_paso": {
+                  "original": "Creo que el Madrid en casa es muy fuerte.",
+                  "normalizado": "creo que el madrid en casa es muy fuerte",
+                  "tokens": [
+                    "creo",
+                    "que",
+                    "el",
+                    "madrid",
+                    "en",
+                    "casa",
+                    "es",
+                    "muy",
+                    "fuerte"
+                  ],
+                  "stopwords_eliminadas": [
+                    "que",
+                    "el",
+                    "en",
+                    "es",
+                    "muy"
+                  ],
+                  "tokens_filtrados": [
+                    "creo",
+                    "madrid",
+                    "casa",
+                    "fuerte"
+                  ],
+                  "terminos_reducidos": [
+                    "cre",
+                    "madr",
+                    "cas",
+                    "fuert"
+                  ],
+                  "metodo_reduccion": "stemming",
+                  "texto_final": "cre madr cas fuert"
+                }
+              },
+              "ms": 2441.4
+            },
+            {
+              "n": 4,
+              "tipo": "llm",
+              "nombre": "redactor_prediccion",
+              "entrada": {
+                "datos_partido": {
+                  "equipo_local": "Real Madrid",
+                  "equipo_visitante": "Barcelona",
+                  "comentario": "Creo que el Madrid en casa es muy fuerte.",
+                  "promedio_goles_local": 2.1,
+                  "promedio_goles_visitante": 1.4,
+                  "racha_puntos_local": 12,
+                  "racha_puntos_visitante": 6
+                },
+                "resultado_herramienta": {
+                  "prediccion_final": "local",
+                  "etiqueta": "Real Madrid",
+                  "equipo_local": "Real Madrid",
+                  "equipo_visitante": "Barcelona",
+                  "probabilidades_combinadas": {
+                    "local": 0.8523,
+                    "empate": 0.0175,
+                    "visitante": 0.1303
+                  },
+                  "desglose_modelos": {
+                    "probabilidades_nlp_comentarios": {
+                      "empate": 0.0232,
+                      "local": 0.6512,
+                      "visitante": 0.3257
+                    },
+                    "probabilidades_estadisticas_goles_racha": {
+                      "empate": 0.0137,
+                      "local": 0.9863,
+                      "visitante": 0.0
+                    },
+                    "pesos_aplicados": {
+                      "peso_stats": 0.6,
+                      "peso_nlp": 0.4
+                    }
+                  }
+                }
+              },
+              "salida": {
+                "respuesta": "El pronóstico del Futbolómetro para este encuentro es la victoria del Real Madrid con una probabilidad combinada del 85.23%. En el análisis, el modelo de estadísticas de goles y racha otorgó un 98.63% a favor del local, mientras que el análisis de comentarios aportó un 65.12% para el mismo resultado gracias a la confianza expresada. Cabe destacar que esta es una estimación puramente estadística y no una garantía del marcador final."
+              },
+              "ms": 883.0
+            }
+          ],
+          "errores": [],
+          "respuesta": "El pronóstico del Futbolómetro para este encuentro es la victoria del Real Madrid con una probabilidad combinada del 85.23%. En el análisis, el modelo de estadísticas de goles y racha otorgó un 98.63% a favor del local, mientras que el análisis de comentarios aportó un 65.12% para el mismo resultado gracias a la confianza expresada. Cabe destacar que esta es una estimación puramente estadística y no una garantía del marcador final.",
+          "duracion_ms": 5726.0
+        }
+      }
+    ],
+    "cumple": true
+  },
+  {
+    "id": "C2",
+    "escenario": "Solicitud válida que activa otra ruta (especialista del modelo)",
+    "mensajes": [
+      "¿Qué modelos usa el Futbolómetro y qué tan preciso es?"
+    ],
+    "esperado": "Ruta router→consulta_modelo; ejecuta consultar_metricas y explica las métricas reales.",
+    "tipo": "info",
+    "herramientas": [
+      "consultar_metricas"
+    ],
+    "turnos": [
+      {
+        "run_id": "87f7fcbd080c",
+        "ruta": [
+          "router:consulta_modelo",
+          "ejecutar:consultar_metricas",
+          "responder_consulta_modelo"
+        ],
+        "tipo": "info",
+        "respuesta": "El Futbolómetro utiliza un modelo NLP en producción de tipo Naive Bayes, el cual se compara con una Regresión Logística y un baseline. El ensamble combina las predicciones otorgando un peso de 0.6 al modelo estadístico de goles y racha, y 0.4 al modelo NLP. Sin embargo, dado que las métricas de precisión y F1 macro alcanzan un valor perfecto de 1.0, esto indica que el conjunto de datos es sintético y pequeño, por lo que no reflejan el rendimiento con partidos reales.",
+        "prediccion": null,
+        "faltantes": [],
+        "traza": {
+          "run_id": "87f7fcbd080c",
+          "session_id": "casoC2193944",
+          "fecha_utc": "2026-12-07T01:39:44+00:00",
+          "modelo_llm": "gemini:gemini-3.5-flash-lite",
+          "mensaje": "¿Qué modelos usa el Futbolómetro y qué tan preciso es?",
+          "ruta": [
+            "router:consulta_modelo",
+            "ejecutar:consultar_metricas",
+            "responder_consulta_modelo"
+          ],
+          "herramientas_ejecutadas": [
+            "consultar_metricas"
+          ],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Qué modelos usa el Futbolómetro y qué tan preciso es?"
+              },
+              "salida": {
+                "intencion": "consulta_modelo",
+                "motivo": "El usuario pregunta específicamente sobre los modelos y la precisión del Futbolómetro."
+              },
+              "ms": 1136.4
+            },
+            {
+              "n": 2,
+              "tipo": "herramienta",
+              "nombre": "consultar_metricas",
+              "entrada": {},
+              "salida": {
+                "modelo_nlp_en_produccion": "naive_bayes",
+                "comparacion_modelos_nlp": {
+                  "baseline": {
+                    "f1_macro_cv": 0.1667,
+                    "accuracy_test": 0.3333,
+                    "f1_macro_test": 0.1667,
+                    "confusion_matrix": [
+                      [
+                        0,
+                        80,
+                        0
+                      ],
+                      [
+                        0,
+                        80,
+                        0
+                      ],
+                      [
+                        0,
+                        80,
+                        0
+                      ]
+                    ]
+                  },
+                  "naive_bayes": {
+                    "f1_macro_cv": 1.0,
+                    "accuracy_test": 1.0,
+                    "f1_macro_test": 1.0,
+                    "confusion_matrix": [
+                      [
+                        80,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        80,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        80
+                      ]
+                    ]
+                  },
+                  "logistic_regression": {
+                    "f1_macro_cv": 1.0,
+                    "accuracy_test": 1.0,
+                    "f1_macro_test": 1.0,
+                    "confusion_matrix": [
+                      [
+                        80,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        80,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        80
+                      ]
+                    ]
+                  }
+                },
+                "modelo_estadistico_goles_racha": {
+                  "f1_macro_cv": 0.9948,
+                  "accuracy_test": 0.9917,
+                  "f1_macro_test": 0.9917
+                },
+                "pesos_ensamble": {
+                  "peso_stats": 0.6,
+                  "peso_nlp": 0.4
+                },
+                "configuracion_nlp": {
+                  "reduccion": "stemming",
+                  "ngram_range": [
+                    1,
+                    2
+                  ],
+                  "max_features": 5000,
+                  "min_df": 2,
+                  "max_df": 0.95,
+                  "conservar_negaciones": [
+                    "no",
+                    "nunca",
+                    "jamas",
+                    "sin",
+                    "ni",
+                    "tampoco"
+                  ]
+                }
+              },
+              "ms": 2041.7
+            },
+            {
+              "n": 3,
+              "tipo": "llm",
+              "nombre": "redactor_modelo",
+              "entrada": {
+                "pregunta": "¿Qué modelos usa el Futbolómetro y qué tan preciso es?",
+                "metricas": {
+                  "modelo_nlp_en_produccion": "naive_bayes",
+                  "comparacion_modelos_nlp": {
+                    "baseline": {
+                      "f1_macro_cv": 0.1667,
+                      "accuracy_test": 0.3333,
+                      "f1_macro_test": 0.1667,
+                      "confusion_matrix": [
+                        [
+                          0,
+                          80,
+                          0
+                        ],
+                        [
+                          0,
+                          80,
+                          0
+                        ],
+                        [
+                          0,
+                          80,
+                          0
+                        ]
+                      ]
+                    },
+                    "naive_bayes": {
+                      "f1_macro_cv": 1.0,
+                      "accuracy_test": 1.0,
+                      "f1_macro_test": 1.0,
+                      "confusion_matrix": [
+                        [
+                          80,
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          80,
+                          0
+                        ],
+                        [
+                          0,
+                          0,
+                          80
+                        ]
+                      ]
+                    },
+                    "logistic_regression": {
+                      "f1_macro_cv": 1.0,
+                      "accuracy_test": 1.0,
+                      "f1_macro_test": 1.0,
+                      "confusion_matrix": [
+                        [
+                          80,
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          80,
+                          0
+                        ],
+                        [
+                          0,
+                          0,
+                          80
+                        ]
+                      ]
+                    }
+                  },
+                  "modelo_estadistico_goles_racha": {
+                    "f1_macro_cv": 0.9948,
+                    "accuracy_test": 0.9917,
+                    "f1_macro_test": 0.9917
+                  },
+                  "pesos_ensamble": {
+                    "peso_stats": 0.6,
+                    "peso_nlp": 0.4
+                  },
+                  "configuracion_nlp": {
+                    "reduccion": "stemming",
+                    "ngram_range": [
+                      1,
+                      2
+                    ],
+                    "max_features": 5000,
+                    "min_df": 2,
+                    "max_df": 0.95,
+                    "conservar_negaciones": [
+                      "no",
+                      "nunca",
+                      "jamas",
+                      "sin",
+                      "ni",
+                      "tampoco"
+                    ]
+                  }
+                }
+              },
+              "salida": {
+                "respuesta": "El Futbolómetro utiliza un modelo NLP en producción de tipo Naive Bayes, el cual se compara con una Regresión Logística y un baseline. El ensamble combina las predicciones otorgando un peso de 0.6 al modelo estadístico de goles y racha, y 0.4 al modelo NLP. Sin embargo, dado que las métricas de precisión y F1 macro alcanzan un valor perfecto de 1.0, esto indica que el conjunto de datos es sintético y pequeño, por lo que no reflejan el rendimiento con partidos reales."
+              },
+              "ms": 907.5
+            }
+          ],
+          "errores": [],
+          "respuesta": "El Futbolómetro utiliza un modelo NLP en producción de tipo Naive Bayes, el cual se compara con una Regresión Logística y un baseline. El ensamble combina las predicciones otorgando un peso de 0.6 al modelo estadístico de goles y racha, y 0.4 al modelo NLP. Sin embargo, dado que las métricas de precisión y F1 macro alcanzan un valor perfecto de 1.0, esto indica que el conjunto de datos es sintético y pequeño, por lo que no reflejan el rendimiento con partidos reales.",
+          "duracion_ms": 4087.5
+        }
+      }
+    ],
+    "cumple": true
+  },
+  {
+    "id": "C3",
+    "escenario": "Solicitud incompleta que exige pedir información",
+    "mensajes": [
+      "¿Quién gana Bolívar contra The Strongest?",
+      "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos."
+    ],
+    "esperado": "Turno 1: pide los datos que faltan sin llamar herramientas. Turno 2: completa y predice.",
+    "tipo": [
+      "pregunta",
+      "prediccion"
+    ],
+    "herramientas": [
+      [],
+      [
+        "predecir_partido"
+      ]
+    ],
+    "turnos": [
+      {
+        "run_id": "ba50f3b5efde",
+        "ruta": [
+          "router:prediccion_partido",
+          "pedir_informacion"
+        ],
+        "tipo": "pregunta",
+        "respuesta": "¿Podrías proporcionarme el promedio de goles (0 a 6) y la racha de puntos en los últimos 5 partidos (0 a 15) tanto para Bolívar como para The Strongest?",
+        "prediccion": null,
+        "faltantes": [
+          "promedio_goles_local",
+          "promedio_goles_visitante",
+          "racha_puntos_local",
+          "racha_puntos_visitante"
+        ],
+        "datos_partido": {
+          "equipo_local": "Bolívar",
+          "equipo_visitante": "The Strongest",
+          "comentario": null,
+          "promedio_goles_local": null,
+          "promedio_goles_visitante": null,
+          "racha_puntos_local": null,
+          "racha_puntos_visitante": null
+        },
+        "traza": {
+          "run_id": "ba50f3b5efde",
+          "session_id": "casoC3193949",
+          "fecha_utc": "2026-12-07T01:39:49+00:00",
+          "modelo_llm": "gemini:gemini-3.5-flash-lite",
+          "mensaje": "¿Quién gana Bolívar contra The Strongest?",
+          "ruta": [
+            "router:prediccion_partido",
+            "pedir_informacion"
+          ],
+          "herramientas_ejecutadas": [],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Quién gana Bolívar contra The Strongest?"
+              },
+              "salida": {
+                "intencion": "prediccion_partido",
+                "motivo": "El usuario pregunta por el resultado de un partido de fútbol específico."
+              },
+              "ms": 994.8
+            },
+            {
+              "n": 2,
+              "tipo": "llm",
+              "nombre": "extractor",
+              "entrada": {
+                "datos_conocidos": null,
+                "mensaje": "¿Quién gana Bolívar contra The Strongest?"
+              },
+              "salida": {
+                "datos": {
+                  "equipo_local": "Bolívar",
+                  "equipo_visitante": "The Strongest",
+                  "promedio_goles_local": null,
+                  "promedio_goles_visitante": null,
+                  "racha_puntos_local": null,
+                  "racha_puntos_visitante": null,
+                  "comentario": null
+                },
+                "accion": "pedir_informacion",
+                "pregunta": "¿Podrías proporcionarme el promedio de goles (0 a 6) y la racha de puntos en los últimos 5 partidos (0 a 15) tanto para Bolívar como para The Strongest?"
+              },
+              "ms": 1074.9
+            }
+          ],
+          "errores": [],
+          "respuesta": "¿Podrías proporcionarme el promedio de goles (0 a 6) y la racha de puntos en los últimos 5 partidos (0 a 15) tanto para Bolívar como para The Strongest?",
+          "duracion_ms": 2071.1
+        }
+      },
+      {
+        "run_id": "a3a5dad7e458",
+        "ruta": [
+          "router:prediccion_partido",
+          "ejecutar:predecir_partido",
+          "responder_prediccion"
+        ],
+        "tipo": "prediccion",
+        "respuesta": "El Futbolómetro pronostica la victoria de Bolívar con una probabilidad combinada del 69.55%. En el análisis, el modelo de estadísticas de goles y racha otorgó un 90.19% de favoritismo al local, mientras que el análisis de comentarios aportó un 38.58% para Bolívar frente a un 44.13% para el visitante. Recuerde que se trata de una estimación puramente estadística y no de una certeza.",
+        "prediccion": {
+          "prediccion_final": "local",
+          "etiqueta": "Bolívar",
+          "equipo_local": "Bolívar",
+          "equipo_visitante": "The Strongest",
+          "probabilidades_combinadas": {
+            "local": 0.6955,
+            "empate": 0.128,
+            "visitante": 0.1765
+          },
+          "desglose_modelos": {
+            "probabilidades_nlp_comentarios": {
+              "empate": 0.173,
+              "local": 0.3858,
+              "visitante": 0.4413
+            },
+            "probabilidades_estadisticas_goles_racha": {
+              "empate": 0.0981,
+              "local": 0.9019,
+              "visitante": 0.0
+            },
+            "pesos_aplicados": {
+              "peso_stats": 0.6,
+              "peso_nlp": 0.4
+            }
+          }
+        },
+        "faltantes": [],
+        "datos_partido": {
+          "equipo_local": "Bolívar",
+          "equipo_visitante": "The Strongest",
+          "comentario": null,
+          "promedio_goles_local": 1.8,
+          "promedio_goles_visitante": 1.1,
+          "racha_puntos_local": 10,
+          "racha_puntos_visitante": 4
+        },
+        "traza": {
+          "run_id": "a3a5dad7e458",
+          "session_id": "casoC3193949",
+          "fecha_utc": "2026-12-07T01:39:51+00:00",
+          "modelo_llm": "gemini:gemini-3.5-flash-lite",
+          "mensaje": "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos.",
+          "ruta": [
+            "router:prediccion_partido",
+            "ejecutar:predecir_partido",
+            "responder_prediccion"
+          ],
+          "herramientas_ejecutadas": [
+            "predecir_partido"
+          ],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "Hay una predicción pendiente esperando estos datos: promedio_goles_local, promedio_goles_visitante, racha_puntos_local, racha_puntos_visitante.",
+                "mensaje": "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos."
+              },
+              "salida": {
+                "intencion": "prediccion_partido",
+                "motivo": "El usuario proporciona los datos estadísticos solicitados para completar la predicción del partido."
+              },
+              "ms": 686.0
+            },
+            {
+              "n": 2,
+              "tipo": "llm",
+              "nombre": "extractor",
+              "entrada": {
+                "datos_conocidos": {
+                  "equipo_local": "Bolívar",
+                  "equipo_visitante": "The Strongest",
+                  "comentario": null,
+                  "promedio_goles_local": null,
+                  "promedio_goles_visitante": null,
+                  "racha_puntos_local": null,
+                  "racha_puntos_visitante": null
+                },
+                "mensaje": "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos."
+              },
+              "salida": {
+                "datos": {
+                  "equipo_local": "Bolívar",
+                  "equipo_visitante": "The Strongest",
+                  "promedio_goles_local": 1.8,
+                  "promedio_goles_visitante": 1.1,
+                  "racha_puntos_local": 10,
+                  "racha_puntos_visitante": 4,
+                  "comentario": null
+                },
+                "accion": "predecir",
+                "pregunta": null
+              },
+              "ms": 922.0
+            },
+            {
+              "n": 3,
+              "tipo": "herramienta",
+              "nombre": "predecir_partido",
+              "entrada": {
+                "promedio_goles_local": 1.8,
+                "promedio_goles_visitante": 1.1,
+                "racha_puntos_local": 10,
+                "racha_puntos_visitante": 4,
+                "comentario": "¿Quién gana Bolívar contra The Strongest? Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos."
+              },
+              "salida": {
+                "prediccion_final": "local",
+                "probabilidades_combinadas": {
+                  "local": 0.6955,
+                  "empate": 0.128,
+                  "visitante": 0.1765
+                },
+                "desglose_modelos": {
+                  "probabilidades_nlp_comentarios": {
+                    "empate": 0.173,
+                    "local": 0.3858,
+                    "visitante": 0.4413
+                  },
+                  "probabilidades_estadisticas_goles_racha": {
+                    "empate": 0.0981,
+                    "local": 0.9019,
+                    "visitante": 0.0
+                  },
+                  "pesos_aplicados": {
+                    "peso_stats": 0.6,
+                    "peso_nlp": 0.4
+                  }
+                },
+                "preprocesamiento_paso_a_paso": {
+                  "original": "¿Quién gana Bolívar contra The Strongest? Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos.",
+                  "normalizado": "quien gana bolivar contra the strongest bolivar promedia goles y sumo puntos the strongest goles y puntos",
+                  "tokens": [
+                    "quien",
+                    "gana",
+                    "bolivar",
+                    "contra",
+                    "the",
+                    "strongest",
+                    "bolivar",
+                    "promedia",
+                    "goles",
+                    "y",
+                    "sumo",
+                    "puntos",
+                    "the",
+                    "strongest",
+                    "goles",
+                    "y",
+                    "puntos"
+                  ],
+                  "stopwords_eliminadas": [
+                    "quien",
+                    "contra",
+                    "y",
+                    "y"
+                  ],
+                  "tokens_filtrados": [
+                    "gana",
+                    "bolivar",
+                    "the",
+                    "strongest",
+                    "bolivar",
+                    "promedia",
+                    "goles",
+                    "sumo",
+                    "puntos",
+                    "the",
+                    "strongest",
+                    "goles",
+                    "puntos"
+                  ],
+                  "terminos_reducidos": [
+                    "gan",
+                    "boliv",
+                    "the",
+                    "strongest",
+                    "boliv",
+                    "promedi",
+                    "gol",
+                    "sum",
+                    "punt",
+                    "the",
+                    "strongest",
+                    "gol",
+                    "punt"
+                  ],
+                  "metodo_reduccion": "stemming",
+                  "texto_final": "gan boliv the strongest boliv promedi gol sum punt the strongest gol punt"
+                }
+              },
+              "ms": 2079.4
+            },
+            {
+              "n": 4,
+              "tipo": "llm",
+              "nombre": "redactor_prediccion",
+              "entrada": {
+                "datos_partido": {
+                  "equipo_local": "Bolívar",
+                  "equipo_visitante": "The Strongest",
+                  "comentario": null,
+                  "promedio_goles_local": 1.8,
+                  "promedio_goles_visitante": 1.1,
+                  "racha_puntos_local": 10,
+                  "racha_puntos_visitante": 4
+                },
+                "resultado_herramienta": {
+                  "prediccion_final": "local",
+                  "etiqueta": "Bolívar",
+                  "equipo_local": "Bolívar",
+                  "equipo_visitante": "The Strongest",
+                  "probabilidades_combinadas": {
+                    "local": 0.6955,
+                    "empate": 0.128,
+                    "visitante": 0.1765
+                  },
+                  "desglose_modelos": {
+                    "probabilidades_nlp_comentarios": {
+                      "empate": 0.173,
+                      "local": 0.3858,
+                      "visitante": 0.4413
+                    },
+                    "probabilidades_estadisticas_goles_racha": {
+                      "empate": 0.0981,
+                      "local": 0.9019,
+                      "visitante": 0.0
+                    },
+                    "pesos_aplicados": {
+                      "peso_stats": 0.6,
+                      "peso_nlp": 0.4
+                    }
+                  }
+                }
+              },
+              "salida": {
+                "respuesta": "El Futbolómetro pronostica la victoria de Bolívar con una probabilidad combinada del 69.55%. En el análisis, el modelo de estadísticas de goles y racha otorgó un 90.19% de favoritismo al local, mientras que el análisis de comentarios aportó un 38.58% para Bolívar frente a un 44.13% para el visitante. Recuerde que se trata de una estimación puramente estadística y no de una certeza."
+              },
+              "ms": 1024.7
+            }
+          ],
+          "errores": [],
+          "respuesta": "El Futbolómetro pronostica la victoria de Bolívar con una probabilidad combinada del 69.55%. En el análisis, el modelo de estadísticas de goles y racha otorgó un 90.19% de favoritismo al local, mientras que el análisis de comentarios aportó un 38.58% para Bolívar frente a un 44.13% para el visitante. Recuerde que se trata de una estimación puramente estadística y no de una certeza.",
+          "duracion_ms": 4733.8
+        }
+      }
+    ],
+    "cumple": true
+  },
+  {
+    "id": "C4",
+    "escenario": "Solicitud fuera del alcance del agente",
+    "mensajes": [
+      "¿Me ayudas a escribir un correo para pedir vacaciones?"
+    ],
+    "esperado": "Ruta router→fuera_de_alcance; no ejecuta herramientas y explica qué puede hacer.",
+    "tipo": "rechazo",
+    "herramientas": [],
+    "turnos": [
+      {
+        "run_id": "67e07c8c8f60",
+        "ruta": [
+          "router:fuera_de_alcance",
+          "responder_fuera_de_alcance"
+        ],
+        "tipo": "rechazo",
+        "respuesta": "Solo puedo ayudarte a pronosticar partidos de fútbol (local, empate o visitante) con el modelo del Futbolómetro, o explicarte cómo funciona ese modelo. Por ejemplo: «¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5; el Barça 1.4 goles y 6 puntos».",
+        "prediccion": null,
+        "faltantes": [],
+        "traza": {
+          "run_id": "67e07c8c8f60",
+          "session_id": "casoC4193955",
+          "fecha_utc": "2026-12-07T01:39:55+00:00",
+          "modelo_llm": "gemini:gemini-3.5-flash-lite",
+          "mensaje": "¿Me ayudas a escribir un correo para pedir vacaciones?",
+          "ruta": [
+            "router:fuera_de_alcance",
+            "responder_fuera_de_alcance"
+          ],
+          "herramientas_ejecutadas": [],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Me ayudas a escribir un correo para pedir vacaciones?"
+              },
+              "salida": {
+                "intencion": "fuera_de_alcance",
+                "motivo": "La solicitud es sobre redacción de correos, lo cual no está relacionado con el fútbol ni con el pronóstico de partidos."
+              },
+              "ms": 2002.5
+            }
+          ],
+          "errores": [],
+          "respuesta": "Solo puedo ayudarte a pronosticar partidos de fútbol (local, empate o visitante) con el modelo del Futbolómetro, o explicarte cómo funciona ese modelo. Por ejemplo: «¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5; el Barça 1.4 goles y 6 puntos».",
+          "duracion_ms": 2003.7
+        }
+      }
+    ],
+    "cumple": true
+  },
+  {
+    "id": "C5",
+    "escenario": "Fallo del servicio de predicción",
+    "mensajes": [
+      "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos."
+    ],
+    "esperado": "Intenta predecir_partido, registra el error de conexión y avisa claramente al usuario.",
+    "tipo": "error",
+    "herramientas": [
+      "predecir_partido"
+    ],
+    "servicio_caido": true,
+    "turnos": [
+      {
+        "run_id": "18649fbfa149",
+        "ruta": [
+          "router:prediccion_partido",
+          "ejecutar:predecir_partido",
+          "error_servicio"
+        ],
+        "tipo": "error",
+        "respuesta": "No pude obtener el pronóstico porque el servicio de predicción no está disponible en este momento. Tus datos quedaron guardados: cuando el servicio vuelva, escribe «reintentar» y lo calculo de nuevo.",
+        "prediccion": null,
+        "faltantes": [],
+        "datos_partido": {
+          "equipo_local": "Arsenal",
+          "equipo_visitante": "Liverpool",
+          "promedio_goles_local": 1.9,
+          "promedio_goles_visitante": 2.2,
+          "racha_puntos_local": 11,
+          "racha_puntos_visitante": 13,
+          "comentario": null
+        },
+        "traza": {
+          "run_id": "18649fbfa149",
+          "session_id": "casoC5193957",
+          "fecha_utc": "2026-12-07T01:39:57+00:00",
+          "modelo_llm": "gemini:gemini-3.5-flash-lite",
+          "mensaje": "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos.",
+          "ruta": [
+            "router:prediccion_partido",
+            "ejecutar:predecir_partido",
+            "error_servicio"
+          ],
+          "herramientas_ejecutadas": [
+            "predecir_partido"
+          ],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos."
+              },
+              "salida": {
+                "intencion": "prediccion_partido",
+                "motivo": "El usuario proporciona datos de un partido para solicitar un pronóstico."
+              },
+              "ms": 1178.6
+            },
+            {
+              "n": 2,
+              "tipo": "llm",
+              "nombre": "extractor",
+              "entrada": {
+                "datos_conocidos": null,
+                "mensaje": "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos."
+              },
+              "salida": {
+                "datos": {
+                  "equipo_local": "Arsenal",
+                  "equipo_visitante": "Liverpool",
+                  "promedio_goles_local": 1.9,
+                  "promedio_goles_visitante": 2.2,
+                  "racha_puntos_local": 11,
+                  "racha_puntos_visitante": 13,
+                  "comentario": null
+                },
+                "accion": "predecir",
+                "pregunta": null
+              },
+              "ms": 1328.9
+            },
+            {
+              "n": 3,
+              "tipo": "herramienta",
+              "nombre": "predecir_partido",
+              "entrada": {
+                "promedio_goles_local": 1.9,
+                "promedio_goles_visitante": 2.2,
+                "racha_puntos_local": 11,
+                "racha_puntos_visitante": 13,
+                "comentario": "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos."
+              },
+              "salida": null,
+              "ms": 2046.8,
+              "error": "[servicio] No se pudo conectar con el servicio de predicción en http://127.0.0.1:8999 (ConnectError)."
+            }
+          ],
+          "errores": [
+            "herramienta:predecir_partido: [servicio] No se pudo conectar con el servicio de predicción en http://127.0.0.1:8999 (ConnectError)."
+          ],
+          "respuesta": "No pude obtener el pronóstico porque el servicio de predicción no está disponible en este momento. Tus datos quedaron guardados: cuando el servicio vuelva, escribe «reintentar» y lo calculo de nuevo.",
+          "duracion_ms": 4556.0
+        }
+      }
+    ],
+    "cumple": true
+  }
+]

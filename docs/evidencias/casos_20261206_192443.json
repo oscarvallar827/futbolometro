@@ -1,0 +1,540 @@
+[
+  {
+    "id": "C1",
+    "escenario": "Solicitud válida que usa el modelo del primer parcial",
+    "mensajes": [
+      "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte."
+    ],
+    "esperado": "Ruta router→predicción; ejecuta predecir_partido y responde con el pronóstico y sus probabilidades.",
+    "tipo": "prediccion",
+    "herramientas": [
+      "predecir_partido"
+    ],
+    "turnos": [
+      {
+        "run_id": "12826325602b",
+        "ruta": [
+          "router:prediccion_partido",
+          "ejecutar:predecir_partido",
+          "redaccion_plantilla"
+        ],
+        "tipo": "prediccion",
+        "respuesta": "Pronóstico: gana Real Madrid (85.2% de probabilidad combinada). Local 85.2% · Empate 1.8% · Visitante 13.0%. Es una estimación estadística, no una certeza.",
+        "prediccion": {
+          "prediccion_final": "local",
+          "etiqueta": "Real Madrid",
+          "equipo_local": "Real Madrid",
+          "equipo_visitante": "Barcelona",
+          "probabilidades_combinadas": {
+            "local": 0.8523,
+            "empate": 0.0175,
+            "visitante": 0.1303
+          },
+          "desglose_modelos": {
+            "probabilidades_nlp_comentarios": {
+              "empate": 0.0232,
+              "local": 0.6512,
+              "visitante": 0.3257
+            },
+            "probabilidades_estadisticas_goles_racha": {
+              "empate": 0.0137,
+              "local": 0.9863,
+              "visitante": 0.0
+            },
+            "pesos_aplicados": {
+              "peso_stats": 0.6,
+              "peso_nlp": 0.4
+            }
+          }
+        },
+        "faltantes": [],
+        "datos_partido": {
+          "equipo_local": "Real Madrid",
+          "equipo_visitante": "Barcelona",
+          "comentario": "Creo que el Madrid en casa es muy fuerte.",
+          "promedio_goles_local": 2.1,
+          "promedio_goles_visitante": 1.4,
+          "racha_puntos_local": 12,
+          "racha_puntos_visitante": 6
+        },
+        "traza": {
+          "run_id": "12826325602b",
+          "session_id": "casoC1191919",
+          "fecha_utc": "2026-12-07T01:19:19+00:00",
+          "modelo_llm": "gemini:gemini-3.6-flash",
+          "mensaje": "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte.",
+          "ruta": [
+            "router:prediccion_partido",
+            "ejecutar:predecir_partido",
+            "redaccion_plantilla"
+          ],
+          "herramientas_ejecutadas": [
+            "predecir_partido"
+          ],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte."
+              },
+              "salida": {
+                "intencion": "prediccion_partido",
+                "motivo": "El usuario solicita el pronóstico de un partido aportando datos de ambos equipos."
+              },
+              "ms": 15520.4
+            },
+            {
+              "n": 2,
+              "tipo": "llm",
+              "nombre": "extractor",
+              "entrada": {
+                "datos_conocidos": null,
+                "mensaje": "¿Quién gana Real Madrid vs Barcelona? El Madrid promedia 2.1 goles y sumó 12 puntos en sus últimos 5 partidos; el Barcelona 1.4 goles y 6 puntos. Creo que el Madrid en casa es muy fuerte."
+              },
+              "salida": {
+                "datos": {
+                  "equipo_local": "Real Madrid",
+                  "equipo_visitante": "Barcelona",
+                  "promedio_goles_local": 2.1,
+                  "promedio_goles_visitante": 1.4,
+                  "racha_puntos_local": 12,
+                  "racha_puntos_visitante": 6,
+                  "comentario": "Creo que el Madrid en casa es muy fuerte."
+                },
+                "accion": "predecir",
+                "pregunta": null
+              },
+              "ms": 9579.0
+            },
+            {
+              "n": 3,
+              "tipo": "herramienta",
+              "nombre": "predecir_partido",
+              "entrada": {
+                "promedio_goles_local": 2.1,
+                "promedio_goles_visitante": 1.4,
+                "racha_puntos_local": 12,
+                "racha_puntos_visitante": 6,
+                "comentario": "Creo que el Madrid en casa es muy fuerte."
+              },
+              "salida": {
+                "prediccion_final": "local",
+                "probabilidades_combinadas": {
+                  "local": 0.8523,
+                  "empate": 0.0175,
+                  "visitante": 0.1303
+                },
+                "desglose_modelos": {
+                  "probabilidades_nlp_comentarios": {
+                    "empate": 0.0232,
+                    "local": 0.6512,
+                    "visitante": 0.3257
+                  },
+                  "probabilidades_estadisticas_goles_racha": {
+                    "empate": 0.0137,
+                    "local": 0.9863,
+                    "visitante": 0.0
+                  },
+                  "pesos_aplicados": {
+                    "peso_stats": 0.6,
+                    "peso_nlp": 0.4
+                  }
+                },
+                "preprocesamiento_paso_a_paso": {
+                  "original": "Creo que el Madrid en casa es muy fuerte.",
+                  "normalizado": "creo que el madrid en casa es muy fuerte",
+                  "tokens": [
+                    "creo",
+                    "que",
+                    "el",
+                    "madrid",
+                    "en",
+                    "casa",
+                    "es",
+                    "muy",
+                    "fuerte"
+                  ],
+                  "stopwords_eliminadas": [
+                    "que",
+                    "el",
+                    "en",
+                    "es",
+                    "muy"
+                  ],
+                  "tokens_filtrados": [
+                    "creo",
+                    "madrid",
+                    "casa",
+                    "fuerte"
+                  ],
+                  "terminos_reducidos": [
+                    "cre",
+                    "madr",
+                    "cas",
+                    "fuert"
+                  ],
+                  "metodo_reduccion": "stemming",
+                  "texto_final": "cre madr cas fuert"
+                }
+              },
+              "ms": 2370.1
+            },
+            {
+              "n": 4,
+              "tipo": "llm",
+              "nombre": "redactor_prediccion",
+              "entrada": {
+                "datos_partido": {
+                  "equipo_local": "Real Madrid",
+                  "equipo_visitante": "Barcelona",
+                  "comentario": "Creo que el Madrid en casa es muy fuerte.",
+                  "promedio_goles_local": 2.1,
+                  "promedio_goles_visitante": 1.4,
+                  "racha_puntos_local": 12,
+                  "racha_puntos_visitante": 6
+                },
+                "resultado_herramienta": {
+                  "prediccion_final": "local",
+                  "etiqueta": "Real Madrid",
+                  "equipo_local": "Real Madrid",
+                  "equipo_visitante": "Barcelona",
+                  "probabilidades_combinadas": {
+                    "local": 0.8523,
+                    "empate": 0.0175,
+                    "visitante": 0.1303
+                  },
+                  "desglose_modelos": {
+                    "probabilidades_nlp_comentarios": {
+                      "empate": 0.0232,
+                      "local": 0.6512,
+                      "visitante": 0.3257
+                    },
+                    "probabilidades_estadisticas_goles_racha": {
+                      "empate": 0.0137,
+                      "local": 0.9863,
+                      "visitante": 0.0
+                    },
+                    "pesos_aplicados": {
+                      "peso_stats": 0.6,
+                      "peso_nlp": 0.4
+                    }
+                  }
+                }
+              },
+              "salida": null,
+              "ms": 37411.5,
+              "error": "Gemini respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+            }
+          ],
+          "errores": [
+            "llm:redactor_prediccion: Gemini respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+          ],
+          "respuesta": "Pronóstico: gana Real Madrid (85.2% de probabilidad combinada). Local 85.2% · Empate 1.8% · Visitante 13.0%. Es una estimación estadística, no una certeza.",
+          "duracion_ms": 64884.1
+        }
+      }
+    ],
+    "cumple": true
+  },
+  {
+    "id": "C2",
+    "escenario": "Solicitud válida que activa otra ruta (especialista del modelo)",
+    "mensajes": [
+      "¿Qué modelos usa el Futbolómetro y qué tan preciso es?"
+    ],
+    "esperado": "Ruta router→consulta_modelo; ejecuta consultar_metricas y explica las métricas reales.",
+    "tipo": "info",
+    "herramientas": [
+      "consultar_metricas"
+    ],
+    "turnos": [
+      {
+        "run_id": "4f33dc5f39bb",
+        "ruta": [
+          "error_llm"
+        ],
+        "tipo": "error",
+        "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+        "prediccion": null,
+        "faltantes": [],
+        "traza": {
+          "run_id": "4f33dc5f39bb",
+          "session_id": "casoC2192023",
+          "fecha_utc": "2026-12-07T01:20:23+00:00",
+          "modelo_llm": "gemini:gemini-3.6-flash",
+          "mensaje": "¿Qué modelos usa el Futbolómetro y qué tan preciso es?",
+          "ruta": [
+            "error_llm"
+          ],
+          "herramientas_ejecutadas": [],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Qué modelos usa el Futbolómetro y qué tan preciso es?"
+              },
+              "salida": null,
+              "ms": 47573.9,
+              "error": "No se pudo contactar a Gemini: The read operation timed out"
+            }
+          ],
+          "errores": [
+            "llm:router: No se pudo contactar a Gemini: The read operation timed out"
+          ],
+          "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+          "duracion_ms": 47576.5
+        }
+      }
+    ],
+    "cumple": false
+  },
+  {
+    "id": "C3",
+    "escenario": "Solicitud incompleta que exige pedir información",
+    "mensajes": [
+      "¿Quién gana Bolívar contra The Strongest?",
+      "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos."
+    ],
+    "esperado": "Turno 1: pide los datos que faltan sin llamar herramientas. Turno 2: completa y predice.",
+    "tipo": [
+      "pregunta",
+      "prediccion"
+    ],
+    "herramientas": [
+      [],
+      [
+        "predecir_partido"
+      ]
+    ],
+    "turnos": [
+      {
+        "run_id": "249eb809925f",
+        "ruta": [
+          "router:prediccion_partido",
+          "error_llm"
+        ],
+        "tipo": "error",
+        "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+        "prediccion": null,
+        "faltantes": [],
+        "traza": {
+          "run_id": "249eb809925f",
+          "session_id": "casoC3192111",
+          "fecha_utc": "2026-12-07T01:21:11+00:00",
+          "modelo_llm": "gemini:gemini-3.6-flash",
+          "mensaje": "¿Quién gana Bolívar contra The Strongest?",
+          "ruta": [
+            "router:prediccion_partido",
+            "error_llm"
+          ],
+          "herramientas_ejecutadas": [],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Quién gana Bolívar contra The Strongest?"
+              },
+              "salida": {
+                "intencion": "prediccion_partido",
+                "motivo": "El usuario solicita el pronóstico de un partido de fútbol específico."
+              },
+              "ms": 27410.7
+            },
+            {
+              "n": 2,
+              "tipo": "llm",
+              "nombre": "extractor",
+              "entrada": {
+                "datos_conocidos": null,
+                "mensaje": "¿Quién gana Bolívar contra The Strongest?"
+              },
+              "salida": null,
+              "ms": 30007.3,
+              "error": "No se pudo contactar a Gemini: The read operation timed out"
+            }
+          ],
+          "errores": [
+            "llm:extractor: No se pudo contactar a Gemini: The read operation timed out"
+          ],
+          "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+          "duracion_ms": 57422.6
+        }
+      },
+      {
+        "run_id": "ec90d972263f",
+        "ruta": [
+          "router:prediccion_partido",
+          "error_llm"
+        ],
+        "tipo": "error",
+        "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+        "prediccion": null,
+        "faltantes": [],
+        "traza": {
+          "run_id": "ec90d972263f",
+          "session_id": "casoC3192111",
+          "fecha_utc": "2026-12-07T01:22:09+00:00",
+          "modelo_llm": "gemini:gemini-3.6-flash",
+          "mensaje": "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos.",
+          "ruta": [
+            "router:prediccion_partido",
+            "error_llm"
+          ],
+          "herramientas_ejecutadas": [],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos."
+              },
+              "salida": {
+                "intencion": "prediccion_partido",
+                "motivo": "El usuario proporciona estadísticas de un partido entre dos equipos para su análisis."
+              },
+              "ms": 43546.2
+            },
+            {
+              "n": 2,
+              "tipo": "llm",
+              "nombre": "extractor",
+              "entrada": {
+                "datos_conocidos": null,
+                "mensaje": "Bolívar promedia 1.8 goles y sumó 10 puntos; The Strongest 1.1 goles y 4 puntos."
+              },
+              "salida": null,
+              "ms": 37339.0,
+              "error": "Gemini respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+            }
+          ],
+          "errores": [
+            "llm:extractor: Gemini respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+          ],
+          "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+          "duracion_ms": 80887.1
+        }
+      }
+    ],
+    "cumple": false
+  },
+  {
+    "id": "C4",
+    "escenario": "Solicitud fuera del alcance del agente",
+    "mensajes": [
+      "¿Me ayudas a escribir un correo para pedir vacaciones?"
+    ],
+    "esperado": "Ruta router→fuera_de_alcance; no ejecuta herramientas y explica qué puede hacer.",
+    "tipo": "rechazo",
+    "herramientas": [],
+    "turnos": [
+      {
+        "run_id": "7d4e7d00e313",
+        "ruta": [
+          "error_llm"
+        ],
+        "tipo": "error",
+        "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+        "prediccion": null,
+        "faltantes": [],
+        "traza": {
+          "run_id": "7d4e7d00e313",
+          "session_id": "casoC4192329",
+          "fecha_utc": "2026-12-07T01:23:29+00:00",
+          "modelo_llm": "gemini:gemini-3.6-flash",
+          "mensaje": "¿Me ayudas a escribir un correo para pedir vacaciones?",
+          "ruta": [
+            "error_llm"
+          ],
+          "herramientas_ejecutadas": [],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Me ayudas a escribir un correo para pedir vacaciones?"
+              },
+              "salida": null,
+              "ms": 37849.5,
+              "error": "Gemini respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+            }
+          ],
+          "errores": [
+            "llm:router: Gemini respondió HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+          ],
+          "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+          "duracion_ms": 37850.9
+        }
+      }
+    ],
+    "cumple": false
+  },
+  {
+    "id": "C5",
+    "escenario": "Fallo del servicio de predicción",
+    "mensajes": [
+      "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos."
+    ],
+    "esperado": "Intenta predecir_partido, registra el error de conexión y avisa claramente al usuario.",
+    "tipo": "error",
+    "herramientas": [
+      "predecir_partido"
+    ],
+    "servicio_caido": true,
+    "turnos": [
+      {
+        "run_id": "2e9ededdf045",
+        "ruta": [
+          "error_llm"
+        ],
+        "tipo": "error",
+        "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+        "prediccion": null,
+        "faltantes": [],
+        "traza": {
+          "run_id": "2e9ededdf045",
+          "session_id": "casoC5192407",
+          "fecha_utc": "2026-12-07T01:24:07+00:00",
+          "modelo_llm": "gemini:gemini-3.6-flash",
+          "mensaje": "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos.",
+          "ruta": [
+            "error_llm"
+          ],
+          "herramientas_ejecutadas": [],
+          "pasos": [
+            {
+              "n": 1,
+              "tipo": "llm",
+              "nombre": "router",
+              "entrada": {
+                "contexto": "No hay ninguna predicción pendiente.",
+                "mensaje": "¿Quién gana Arsenal vs Liverpool? Arsenal 1.9 goles y 11 puntos; Liverpool 2.2 goles y 13 puntos."
+              },
+              "salida": null,
+              "ms": 35854.6,
+              "error": "No se pudo contactar a Gemini: The read operation timed out"
+            }
+          ],
+          "errores": [
+            "llm:router: No se pudo contactar a Gemini: The read operation timed out"
+          ],
+          "respuesta": "El asistente no puede usar el modelo de lenguaje en este momento (revisa GEMINI_API_KEY, el nombre del modelo o la cuota). Mientras tanto puedes usar la pestaña «Predicción manual».",
+          "duracion_ms": 35856.5
+        }
+      }
+    ],
+    "cumple": false
+  }
+]
