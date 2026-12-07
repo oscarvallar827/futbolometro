@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import AgentChat from './AgentChat.jsx'
 
 const LIGAS = {
   "Premier League": ["Arsenal", "Aston Villa", "Bournemouth", "Brentford", "Brighton", "Chelsea", "Crystal Palace", "Everton", "Fulham", "Ipswich Town", "Leicester City", "Liverpool", "Manchester City", "Manchester United", "Newcastle", "Nottingham Forest", "Southampton", "Tottenham", "West Ham", "Wolves"],
@@ -83,7 +84,6 @@ const ESCUDOS = {
   "Blooming": "https://upload.wikimedia.org/wikipedia/commons/7/77/Club_blooming.png",
   "The Strongest": "https://upload.wikimedia.org/wikipedia/commons/5/5e/The_Strongest_logo.svg"
 }
-//lmefkenfi
 function getEscudo(equipo) {
   return ESCUDOS[equipo] || null
 }
@@ -106,6 +106,7 @@ function App() {
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState("")
   const [currentAudio, setCurrentAudio] = useState(null)
+  const [vista, setVista] = useState("agente")
 
   const stopCurrentAudio = () => {
     if (currentAudio) {
@@ -161,7 +162,7 @@ function App() {
     const { name, value } = e.target
     setForm(prev => ({
       ...prev,
-      [name]: name.includes("promedio") || name.includes("racha") ? parseFloat(value) || 0 : value
+      [name]: name.includes("promedio") ? parseFloat(value) || 0 : name.includes("racha") ? parseInt(value, 10) || 0 : value
     }))
   }
 
@@ -186,11 +187,18 @@ function App() {
         body: JSON.stringify(payload)
       })
 
-      if (!res.ok) throw new Error("Error en la API")
+      if (res.status === 422) {
+        const detalle = await res.json()
+        const msgs = (detalle.detail || []).map(d => `${d.loc?.slice(-1)[0]}: ${d.msg.replace("Value error, ", "")}`)
+        throw new Error(`Datos inválidos: ${msgs.join(" · ")}`)
+      }
+      if (!res.ok) throw new Error(`La API respondió con error (HTTP ${res.status}).`)
       const data = await res.json()
       setResultado(data)
     } catch (err) {
-      setError("No se pudo conectar con el backend. Asegúrate de que la API esté corriendo en http://localhost:8000")
+      setError(err instanceof TypeError
+        ? "No se pudo conectar con el backend. Asegúrate de que la API esté corriendo en http://localhost:8000"
+        : err.message)
     } finally {
       setCargando(false)
     }
@@ -229,6 +237,14 @@ function App() {
       </header>
 
       <main className="container">
+        <div className="tabs">
+          <button type="button" className={vista === "agente" ? "tab activa" : "tab"} onClick={() => setVista("agente")}>Asistente IA</button>
+          <button type="button" className={vista === "manual" ? "tab activa" : "tab"} onClick={() => setVista("manual")}>Predicción manual</button>
+        </div>
+
+        {vista === "agente" && <AgentChat />}
+
+        {vista === "manual" && <>
         <div className="match-card">
           <div className="match-header">
             <h2>Nuevo Análisis de Partido</h2>
@@ -269,11 +285,11 @@ function App() {
                 <div className="inputs">
                   <div className="field">
                     <label>Prom. Goles</label>
-                    <input type="number" step="0.1" name="promedio_goles_local" value={form.promedio_goles_local} onChange={handleChange} required />
+                    <input type="number" min="0" max="6" step="0.1" name="promedio_goles_local" value={form.promedio_goles_local} onChange={handleChange} required />
                   </div>
                   <div className="field">
                     <label>Racha Puntos</label>
-                    <input type="number" name="racha_puntos_local" value={form.racha_puntos_local} onChange={handleChange} required />
+                    <input type="number" min="0" max="15" step="1" name="racha_puntos_local" value={form.racha_puntos_local} onChange={handleChange} required />
                   </div>
                 </div>
               </div>
@@ -301,11 +317,11 @@ function App() {
                 <div className="inputs">
                   <div className="field">
                     <label>Prom. Goles</label>
-                    <input type="number" step="0.1" name="promedio_goles_visitante" value={form.promedio_goles_visitante} onChange={handleChange} required />
+                    <input type="number" min="0" max="6" step="0.1" name="promedio_goles_visitante" value={form.promedio_goles_visitante} onChange={handleChange} required />
                   </div>
                   <div className="field">
                     <label>Racha Puntos</label>
-                    <input type="number" name="racha_puntos_visitante" value={form.racha_puntos_visitante} onChange={handleChange} required />
+                    <input type="number" min="0" max="15" step="1" name="racha_puntos_visitante" value={form.racha_puntos_visitante} onChange={handleChange} required />
                   </div>
                 </div>
               </div>
@@ -382,10 +398,10 @@ function App() {
               <div className="preprocess-section">
                 <h3>Preprocesamiento NLP (paso a paso)</h3>
                 <div className="preprocess-grid">
-                  {resultado.preprocesamiento_paso_a_paso.texto_normalizado && (
+                  {resultado.preprocesamiento_paso_a_paso.normalizado && (
                     <div className="preprocess-item">
                       <h4>Texto normalizado</h4>
-                      <p>{resultado.preprocesamiento_paso_a_paso.texto_normalizado}</p>
+                      <p>{resultado.preprocesamiento_paso_a_paso.normalizado}</p>
                     </div>
                   )}
                   {resultado.preprocesamiento_paso_a_paso.tokens && (
@@ -394,16 +410,16 @@ function App() {
                       <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.tokens) ? resultado.preprocesamiento_paso_a_paso.tokens.join(" ") : resultado.preprocesamiento_paso_a_paso.tokens}</p>
                     </div>
                   )}
-                  {resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas && (
+                  {resultado.preprocesamiento_paso_a_paso.stopwords_eliminadas && (
                     <div className="preprocess-item">
                       <h4>Stop words eliminadas</h4>
-                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas) ? resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas.join(" ") : resultado.preprocesamiento_paso_a_paso.stop_words_eliminadas}</p>
+                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.stopwords_eliminadas) ? resultado.preprocesamiento_paso_a_paso.stopwords_eliminadas.join(" ") : resultado.preprocesamiento_paso_a_paso.stopwords_eliminadas}</p>
                     </div>
                   )}
-                  {resultado.preprocesamiento_paso_a_paso.stemming_o_lemas && (
+                  {resultado.preprocesamiento_paso_a_paso.terminos_reducidos && (
                     <div className="preprocess-item">
                       <h4>Stemming / Lemas</h4>
-                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.stemming_o_lemas) ? resultado.preprocesamiento_paso_a_paso.stemming_o_lemas.join(" ") : resultado.preprocesamiento_paso_a_paso.stemming_o_lemas}</p>
+                      <p>{Array.isArray(resultado.preprocesamiento_paso_a_paso.terminos_reducidos) ? resultado.preprocesamiento_paso_a_paso.terminos_reducidos.join(" ") : resultado.preprocesamiento_paso_a_paso.terminos_reducidos}</p>
                     </div>
                   )}
                 </div>
@@ -411,6 +427,7 @@ function App() {
             )}
           </div>
         )}
+        </>}
       </main>
     </div>
   )

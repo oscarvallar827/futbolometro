@@ -273,3 +273,37 @@ select {
   justify-content: center;
   gap: 1rem;
 }
+/* ---------- Pestañas y asistente IA ---------- */
+.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.tab {
+  background: #111827; color: #9ca3af; border: 1px solid #1f2937;
+  padding: 0.6rem 1.1rem; border-radius: 10px; font-weight: 600; cursor: pointer;
+}
+.tab.activa { background: #10b981; color: #0b1120; border-color: #10b981; }
+
+.agent-status { font-size: 0.8rem; color: #9ca3af; margin: -0.75rem 0 1rem; }
+.chat {
+  background: #0b1120; border: 1px solid #1f2937; border-radius: 12px;
+  padding: 1rem; height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem;
+}
+.msg { max-width: 85%; padding: 0.75rem 1rem; border-radius: 12px; font-size: 0.92rem; line-height: 1.5; }
+.msg.usuario { align-self: flex-end; background: #1e3a8a; color: #e0e7ff; }
+.msg.agente { align-self: flex-start; background: #1f2937; }
+.msg.msg-error { border: 1px solid #7f1d1d; background: #2a0f0f; }
+.agent-pred { margin-top: 0.75rem; }
+.prob-bar.small { height: 16px; }
+.ruta { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.6rem; }
+.chip { font-size: 0.7rem; background: #0b1120; color: #93c5fd; padding: 0.15rem 0.5rem; border-radius: 999px; font-family: ui-monospace, monospace; }
+.traza { margin-top: 0.5rem; font-size: 0.75rem; color: #9ca3af; }
+.traza summary { cursor: pointer; }
+.traza ol { padding-left: 1.2rem; margin-top: 0.4rem; }
+.traza li { margin-bottom: 0.35rem; }
+.traza pre { white-space: pre-wrap; word-break: break-word; background: #0b1120; padding: 0.4rem; border-radius: 6px; margin-top: 0.2rem; max-height: 160px; overflow: auto; }
+.paso-error { color: #fca5a5; }
+.ejemplos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.9rem 0; }
+.chip-btn { background: #111827; border: 1px solid #374151; color: #d1d5db; border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.8rem; cursor: pointer; }
+.chip-btn:hover:not(:disabled) { border-color: #10b981; color: #10b981; }
+.chip-btn.secundario { color: #9ca3af; }
+.chat-form { display: flex; gap: 0.5rem; }
+.chat-form input { flex: 1; background: #0b1120; border: 1px solid #374151; border-radius: 10px; padding: 0.75rem 1rem; color: white; font-size: 0.95rem; }
+.chat-form .predict-btn { width: auto; margin-top: 0; padding: 0.75rem 1.5rem; }
